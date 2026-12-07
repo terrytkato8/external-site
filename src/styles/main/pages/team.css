@@ -1,0 +1,168 @@
+/* `/about-us/team` — Meet the Team. Dark band in the nav's cobalt so the
+   colored card art stands out; cards flip in 3D on click. */
+
+/* Pulled up under the nav's transparent lower edge (its 48px bottom
+   padding), as on /investors, so the cobalt runs straight on from the nav's
+   pink ribbon instead of leaving a strip of pearl between them. The nav is
+   position: relative + z-index: 99, so its ribbon stays on top. */
+.team-page {
+  position: relative;
+  width: 100%;
+  margin-top: -48px;
+  min-height: 100vh;
+  padding-bottom: 96px;
+  color: var(--light-pearl);
+  background: linear-gradient(180deg, #424065 0%, var(--dark-cobalt, #1b1b26) 480px);
+}
+
+.team-heading {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: calc(48px + 56px) 24px 8px;
+  text-align: center;
+}
+
+.team-heading__title {
+  margin: 0;
+  color: #fff;
+  font-family: RocknRoll One, sans-serif;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.team-heading__description {
+  max-width: 620px;
+  margin: 14px auto 0;
+  color: #c9c6d8;
+  font-family: Reem Kufi, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.team-group {
+  margin-top: 56px;
+}
+
+.team-group__title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1180px;
+  margin: 0 auto 28px;
+  padding-inline: 24px;
+  color: #fff;
+  font-family: RocknRoll One, sans-serif;
+  font-size: clamp(22px, 3.4vw, 30px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.team-group__title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+  justify-items: center;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.team-card {
+  width: 280px;
+  margin: 0;
+  text-align: center;
+}
+
+.team-card__button {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  cursor: pointer;
+  perspective: 1400px;
+  transition: transform 0.22s ease;
+}
+
+.team-card__button:hover {
+  transform: translateY(-8px) rotate(-0.6deg);
+}
+
+.team-card__button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.team-card__inner {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.team-card__button[aria-pressed="true"] .team-card__inner {
+  transform: rotateY(180deg);
+}
+
+.team-card__face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.5));
+}
+
+.team-card__face--back {
+  transform: rotateY(180deg);
+}
+
+.team-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.team-card__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 14px;
+  font-family: Reem Kufi, sans-serif;
+}
+
+.team-card__name {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.team-card__role {
+  color: #c9c6d8;
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-card__inner,
+  .team-card__button {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .team-grid {
+    gap: 24px;
+  }
+
+  .team-card {
+    width: min(280px, 86vw);
+  }
+}

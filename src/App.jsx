@@ -11,6 +11,7 @@ import UniversalSerialBladePage from './pages/games/UniversalSerialBladePage'
 import LastLightPage from './pages/games/LastLightPage'
 import BigBossCleanupPage from './pages/games/BigBossCleanupPage'
 import AboutPage from './pages/AboutPage'
+import TeamPage from './pages/TeamPage'
 import InvestorsPage from './pages/InvestorsPage'
 import NotFoundPage from './pages/NotFoundPage'
 
@@ -26,6 +27,7 @@ import NotFoundPage from './pages/NotFoundPage'
  *   `/`                → HomePage
  *   `/games/:slug`     → GamePage (404s in-app for unknown slugs)
  *   `/about-us`        → AboutPage
+ *   `/about-us/team`   → TeamPage
  *   `/investors`       → InvestorsPage
  *   anything else      → NotFoundPage
  *
@@ -56,6 +58,7 @@ export default function App() {
         <Route path="/games/big-boss-cleanup" element={<BigBossCleanupPage />} />
         <Route path="/games/:slug" element={<GamePage />} />
         <Route path="/about-us" element={<AboutPage />} />
+        <Route path="/about-us/team" element={<TeamPage />} />
         <Route path="/investors" element={<InvestorsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

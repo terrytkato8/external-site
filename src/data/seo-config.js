@@ -48,6 +48,14 @@ export const staticRoutes = {
     ogDescription:
       'Kato.8 Studios crafts meaningful, human-centered games inspired by the classics. Meet the team and learn the story behind our name.',
   },
+  '/about-us/team': {
+    title: 'Meet the Team | Kato.8 Studios',
+    description:
+      'Meet the people behind Kato.8 Studios and its games — Universal Serial Blade, Last Light, and Big Boss Cleanup — each on their own trading card.',
+    ogTitle: 'Meet the Kato.8 Team',
+    ogDescription:
+      'The Kato.8 Studios team, dealt out as trading cards. Click a card to flip it.',
+  },
   '/investors': {
     title: 'Investors & Publishers | Kato.8 Studios',
     description:
