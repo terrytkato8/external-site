@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { games } from '../data/games'
+import { aboutLinks } from '../data/navLinks'
 import { asset } from '../utils/asset.js'
 import { socialLinks, SocialIcon } from './SocialIcons'
 import MobileMenu from './MobileMenu'
 
+const gameLinks = games.map((game) => ({ to: `/games/${game.slug}`, label: game.title }))
+
 /**
- * The "Games" dropdown — the toggle plus the list of every game in
- * `src/data/games.js`. Closes on outside click, Escape, or picking a link.
- * Owns its own open state so it can be dropped into both the main nav and the
- * compact pinned bar without the two sharing (or fighting over) one state.
+ * A nav dropdown — a toggle labelled `label` plus a list of `links`
+ * (`{ to, label }`). Used for Games (every game in `src/data/games.js`) and
+ * About. Closes on outside click, Escape, or picking a link. Owns its own
+ * open state so it can be dropped into both the main nav and the compact
+ * pinned bar without the two sharing (or fighting over) one state.
  */
-function GamesDropdown() {
+function NavDropdown({ label, links }) {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
 
@@ -50,15 +54,15 @@ function GamesDropdown() {
         }}
       >
         <div className="nav-dropdown-caret w-icon-dropdown-toggle" />
-        <div className="nav-games-label">Games</div>
+        <div className="nav-games-label">{label}</div>
       </div>
       <nav className={`nav-games-dropdown w-dropdown-list${open ? ' w--open' : ''}`}>
         <div className="nav-games-list-wrapper w-dyn-list">
           <div role="list" className="nav-games-list w-dyn-items">
-            {games.map((game) => (
-              <div key={game.slug} role="listitem" className="nav-games-item w-dyn-item">
-                <Link to={`/games/${game.slug}`} className="link" onClick={() => setOpen(false)}>
-                  {game.title}
+            {links.map((link) => (
+              <div key={link.to} role="listitem" className="nav-games-item w-dyn-item">
+                <Link to={link.to} className="link" onClick={() => setOpen(false)}>
+                  {link.label}
                 </Link>
               </div>
             ))}
@@ -75,14 +79,14 @@ function GamesDropdown() {
  * Rendered once at the app root in App.jsx (appears on every page).
  *
  * Two bars:
- *   - The main tall wavy header (in-flow at the top): logo, Games dropdown,
- *     About, Investors, socials on desktop; hamburger → MobileMenu on mobile.
+ *   - The main tall wavy header (in-flow at the top): logo, Games and About
+ *     dropdowns, Investors, socials on desktop; hamburger → MobileMenu on mobile.
  *   - A compact pinned bar (`.nav-compact`) that slides down once the user
  *     scrolls past the header, so navigation stays reachable — handy for a
  *     phone visitor who scanned a convention QR. Same controls, slimmed down.
  *
  * Nav owns the mobile-menu open state (both hamburgers toggle it) and the
- * `scrolled` flag that reveals the compact bar. Each `GamesDropdown` owns its
+ * `scrolled` flag that reveals the compact bar. Each `NavDropdown` owns its
  * own open state.
  *
  * No props.
@@ -122,11 +126,9 @@ export default function Nav() {
         </div>
 
         <div className="nav_right">
-          <GamesDropdown />
+          <NavDropdown label="Games" links={gameLinks} />
 
-          <Link to="/about-us" className="nav-about-link">
-            About
-          </Link>
+          <NavDropdown label="About" links={aboutLinks} />
 
           <Link to="/investors" className="nav-about-link">
             Investors
@@ -163,10 +165,8 @@ export default function Nav() {
           </Link>
 
           <div className="nav-compact-right">
-            <GamesDropdown />
-            <Link to="/about-us" className="nav-about-link">
-              About
-            </Link>
+            <NavDropdown label="Games" links={gameLinks} />
+            <NavDropdown label="About" links={aboutLinks} />
             <Link to="/investors" className="nav-about-link">
               Investors
             </Link>

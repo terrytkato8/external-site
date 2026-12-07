@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { games } from '../data/games'
 import { socialLinks, SocialIcon } from './SocialIcons'
+import { aboutLinks } from '../data/navLinks'
 
 /**
  * Slide-in hamburger menu for narrow viewports.
@@ -10,7 +11,7 @@ import { socialLinks, SocialIcon } from './SocialIcons'
  * hamburger button and the open/close state.
  *
  * Sections (mirror the desktop nav): Games (from `games.js`), Studio
- * (About and Investors links), Community (social icons from `SocialIcons`).
+ * (the About pages from `src/data/navLinks.js`, then Investors), Community (social icons from `SocialIcons`).
  *
  * Behavior:
  *   - Closes automatically when the route changes (so tapping a link
@@ -71,11 +72,13 @@ export default function MobileMenu({ open, onClose }) {
         <div className="mobile-menu-section">
           <h2 className="mobile-menu-heading">Studio</h2>
           <ul className="mobile-menu-list">
-            <li>
-              <Link to="/about-us" className="mobile-menu-link">
-                About
-              </Link>
-            </li>
+            {aboutLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="mobile-menu-link">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
             <li>
               <Link to="/investors" className="mobile-menu-link">
                 Investors
