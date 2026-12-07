@@ -1,8 +1,14 @@
 /* `/about-us/team` — Meet the Team. Dark band in the nav's cobalt so the
    colored card art stands out; cards flip in 3D on click. */
 
+/* Pulled up under the nav's transparent lower edge (its 48px bottom
+   padding), as on /investors, so the cobalt runs straight on from the nav's
+   pink ribbon instead of leaving a strip of pearl between them. The nav is
+   position: relative + z-index: 99, so its ribbon stays on top. */
 .team-page {
+  position: relative;
   width: 100%;
+  margin-top: -48px;
   min-height: 100vh;
   padding-bottom: 96px;
   color: var(--light-pearl);
@@ -12,7 +18,7 @@
 .team-heading {
   max-width: 1100px;
   margin-inline: auto;
-  padding: 56px 24px 8px;
+  padding: calc(48px + 56px) 24px 8px;
   text-align: center;
 }
 
