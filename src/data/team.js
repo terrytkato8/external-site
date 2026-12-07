@@ -3,8 +3,12 @@
  * has a finished trading card from the studio's designer, in their own
  * Pokémon-, Magic- or Yu-Gi-Oh!-style frame:
  *
- *   public/assets/img/team/<slug>.webp     — the card front
- *   public/assets/img/team/back-<style>.webp — the back it flips to
+ *   card                                    — the card front
+ *   CARD_BACKS[style]                       — the back it flips to
+ *
+ * Both live in public/assets/img/team/. Paths are written out in full, not
+ * built from the slug, so the build's broken-reference check
+ * (scripts/check-built-site.mjs) can see and verify each one.
  *
  * The card art already carries each person's name, title and bio. The text
  * fields here feed the caption under the card and the image's alt text, so
@@ -21,9 +25,17 @@ export const TEAMS = [
   { slug: 'bbcu', label: 'Big Boss Cleanup' },
 ]
 
+// The back each frame style flips to.
+export const CARD_BACKS = {
+  pokemon: '/assets/img/team/back-pokemon.webp',
+  magic: '/assets/img/team/back-magic.webp',
+  yugioh: '/assets/img/team/back-yugioh.webp',
+}
+
 export const team = [
   {
     slug: "terry-teng",
+    card: "/assets/img/team/terry-teng.webp",
     name: "Terry Teng",
     role: "Founder & CEO",
     team: "studio",
@@ -32,6 +44,7 @@ export const team = [
   },
   {
     slug: "ana-helena-vieira",
+    card: "/assets/img/team/ana-helena-vieira.webp",
     name: "Ana Helena Vieira (Intern)",
     role: "Developer",
     team: "usb",
@@ -40,6 +53,7 @@ export const team = [
   },
   {
     slug: "george-wang",
+    card: "/assets/img/team/george-wang.webp",
     name: "George Wang",
     role: "BBCU Game Dev",
     team: "bbcu",
@@ -48,6 +62,7 @@ export const team = [
   },
   {
     slug: "sophia-jones",
+    card: "/assets/img/team/sophia-jones.webp",
     name: "Sophia Jones",
     role: "BBCU Game Dev",
     team: "bbcu",
@@ -56,6 +71,7 @@ export const team = [
   },
   {
     slug: "keolani",
+    card: "/assets/img/team/keolani.webp",
     name: "Keolani",
     role: "2D Artist",
     team: "usb",
@@ -64,6 +80,7 @@ export const team = [
   },
   {
     slug: "pride",
+    card: "/assets/img/team/pride.webp",
     name: "Pride",
     role: "2D and 3D Artist",
     team: "usb",
@@ -72,6 +89,7 @@ export const team = [
   },
   {
     slug: "justin-n",
+    card: "/assets/img/team/justin-n.webp",
     name: "Justin N",
     role: "Art Lead / 3D Lead",
     team: "bbcu",
@@ -80,6 +98,7 @@ export const team = [
   },
   {
     slug: "hailey-h",
+    card: "/assets/img/team/hailey-h.webp",
     name: "Hailey H",
     role: "Art director / Lead concept artist",
     team: "usb",
@@ -88,6 +107,7 @@ export const team = [
   },
   {
     slug: "ian-r",
+    card: "/assets/img/team/ian-r.webp",
     name: "Ian R",
     role: "Audio Designer",
     team: "bbcu",
@@ -96,6 +116,7 @@ export const team = [
   },
   {
     slug: "katie-l",
+    card: "/assets/img/team/katie-l.webp",
     name: "Katie L",
     role: "Graphic Design and UI/UX Intern",
     team: "studio",
@@ -104,6 +125,7 @@ export const team = [
   },
   {
     slug: "lindsay-w",
+    card: "/assets/img/team/lindsay-w.webp",
     name: "Lindsay W",
     role: "2D Artist and Animator",
     team: "usb",
@@ -112,6 +134,7 @@ export const team = [
   },
   {
     slug: "rhianna",
+    card: "/assets/img/team/rhianna.webp",
     name: "Rhianna",
     role: "Game Development and Design",
     team: "usb",
@@ -120,6 +143,7 @@ export const team = [
   },
   {
     slug: "liz-polilli",
+    card: "/assets/img/team/liz-polilli.webp",
     name: "Liz Polilli",
     role: "2D Artist",
     team: "usb",
@@ -128,6 +152,7 @@ export const team = [
   },
   {
     slug: "ryan-folk",
+    card: "/assets/img/team/ryan-folk.webp",
     name: "Ryan Folk",
     role: "Level Designer",
     team: "usb",
@@ -136,6 +161,7 @@ export const team = [
   },
   {
     slug: "marcus-gordon",
+    card: "/assets/img/team/marcus-gordon.webp",
     name: "Marcus Gordon",
     role: "General Artist",
     team: "last-light",
@@ -144,6 +170,7 @@ export const team = [
   },
   {
     slug: "matthew-pablo",
+    card: "/assets/img/team/matthew-pablo.webp",
     name: "Matthew Pablo",
     role: "Audio Designer",
     team: "usb",
@@ -152,6 +179,7 @@ export const team = [
   },
   {
     slug: "desiree-ott",
+    card: "/assets/img/team/desiree-ott.webp",
     name: "Desiree Ott (Intern)",
     role: "Game Design Intern",
     team: "studio",
@@ -160,6 +188,7 @@ export const team = [
   },
   {
     slug: "ashlee-w",
+    card: "/assets/img/team/ashlee-w.webp",
     name: "Ashlee W",
     role: "Graphic Design Intern",
     team: "studio",
@@ -168,6 +197,7 @@ export const team = [
   },
   {
     slug: "ryan-kenfield",
+    card: "/assets/img/team/ryan-kenfield.webp",
     name: "Ryan Kenfield",
     role: "Game Designer",
     team: "last-light",
@@ -176,6 +206,7 @@ export const team = [
   },
   {
     slug: "kit-hannay",
+    card: "/assets/img/team/kit-hannay.webp",
     name: "Kit Hannay",
     role: "2D Artist",
     team: "last-light",

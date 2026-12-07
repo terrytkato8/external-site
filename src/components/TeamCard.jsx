@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { asset } from '../utils/asset.js'
+import { CARD_BACKS } from '../data/team'
 
 /**
  * One team member's trading card. The front is the designer's finished card
- * (`/assets/img/team/<slug>.webp`); clicking flips it to the back for the
- * card's frame style (`back-<style>.webp`). Name and title sit in a caption
+ * (`person.card`); clicking flips it to the back for the card's frame
+ * style (`CARD_BACKS`). Name and title sit in a caption
  * under the card, and the bio goes in the front image's alt text, since the
  * art carries it as pixels.
  *
@@ -28,7 +29,7 @@ export default function TeamCard({ person }) {
           <span className="team-card__face">
             <img
               className="team-card__img"
-              src={asset(`/assets/img/team/${person.slug}.webp`)}
+              src={asset(person.card)}
               alt={alt}
               width="500"
               height="700"
@@ -38,7 +39,7 @@ export default function TeamCard({ person }) {
           <span className="team-card__face team-card__face--back">
             <img
               className="team-card__img"
-              src={asset(`/assets/img/team/back-${person.style}.webp`)}
+              src={asset(CARD_BACKS[person.style] || CARD_BACKS.pokemon)}
               alt=""
               width="500"
               height="700"
